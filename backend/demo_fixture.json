@@ -5,375 +5,479 @@
       "label": "Compare lab and field studies"
     },
     {
-      "text": "Using only the papers you already found, which finding gives the strongest reason to test these models on farms, and what does it still leave unanswered?",
-      "label": "Explain the existing evidence"
-    },
-    {
       "text": "Find the original PlantVillage Nuru field evaluation. Did it test one leaf versus several leaves from the same plant? Report the accuracy for each setup that you can verify, and flag any result you couldn\u2019t confirm.",
       "label": "Find the original Nuru study"
+    },
+    {
+      "text": "What's the main limitation of comparing these results?",
+      "label": "Summarize the main limitation"
     }
   ],
   "research": {
     "1": {
-      "scope": "Compare published image-based cassava disease detection studies on classification/detection performance for controlled leaf images versus in-field farm images, and assess whether reported accuracy figures are directly comparable.",
+      "scope": "Research on image-based cassava disease detection that reports model performance separately for controlled (leaf-level/benchmark) images versus in-field farm images, and whether reported accuracy figures are directly comparable.",
       "objectives": [
-        "Identify studies reporting cassava disease detection performance on controlled (lab/dataset) leaf images",
-        "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-        "Determine whether accuracy metrics across studies are directly comparable given differences in datasets, classes, splits, and evaluation protocols"
+        "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+        "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics"
       ],
       "requirements": [
         {
-          "objective": "Identify studies reporting cassava disease detection performance on controlled (lab/dataset) leaf images",
-          "need": "Peer-reviewed papers reporting accuracy/F1/precision/recall on controlled or curated leaf-image datasets (e.g., PlantVillage-style or named cassava datasets), with dataset name, class set, and sample counts.",
+          "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+          "need": "Studies reporting accuracy/F1 or AUC separately for lab or benchmark leaf images and for images captured in real farm conditions, with dataset and task details.",
+          "comparison": true
+        },
+        {
+          "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+          "need": "Evidence on how domain shift (background clutter, lighting, occlusion, multiple diseases per plant) affects reported metrics when moving from controlled to field images.",
           "comparison": false
         },
         {
-          "objective": "Identify studies reporting cassava disease detection performance on controlled (lab/dataset) leaf images",
-          "need": "Details on data collection and imaging conditions (background, lighting, capture device) establishing that images are controlled rather than field-captured.",
+          "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+          "need": "Metadata on data collection: source datasets (e.g., benchmark leaf datasets vs. farmer or field-collected imagery), sample sizes, and class balance.",
           "comparison": false
         },
         {
-          "objective": "Identify studies reporting cassava disease detection performance on controlled (lab/dataset) leaf images",
-          "need": "Reported train/test split strategy and model type to judge whether the accuracy figure is reproducible and on what test set.",
+          "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+          "need": "Statements or evidence about differences in evaluation protocols (e.g., random vs. cross-location splits, leave-one-field-out) that affect the meaning of reported accuracy.",
+          "comparison": true
+        },
+        {
+          "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+          "need": "Evidence on metric definitions and task framing (single-label classification vs. multi-label or detection) that limit direct numerical comparison.",
           "comparison": false
         },
         {
-          "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-          "need": "Studies using images captured on farms or in real field conditions, reporting performance metrics and describing acquisition conditions (natural background, lighting, occlusion, device).",
-          "comparison": false
-        },
-        {
-          "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-          "need": "Details of evaluation protocol for field images, including whether test data were separated by plant, farm, or location to avoid leakage.",
-          "comparison": false
-        },
-        {
-          "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-          "need": "Any reported performance drop or domain-shift analysis comparing the same model on controlled versus in-field images.",
-          "comparison": false
-        },
-        {
-          "objective": "Determine whether accuracy metrics across studies are directly comparable given differences in datasets, classes, splits, and evaluation protocols",
-          "need": "Determine whether accuracy metrics across studies are directly comparable given differences in datasets, classes, splits, and evaluation protocols",
-          "comparison": false
+          "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+          "need": "Any benchmark or cross-dataset evaluation work that explicitly compares models across cassava datasets to test comparability.",
+          "comparison": true
         }
       ],
       "passes": [
         {
-          "query": "cassava disease detection image classification accuracy field images versus controlled images comparison",
-          "next_query": "cassava disease detection field images train test split farm-level evaluation leakage",
+          "query": "cassava disease detection deep learning accuracy field images vs controlled leaf images domain shift comparison",
+          "next_query": "cassava disease detection controlled lab images versus field images accuracy F1 cross-dataset benchmark comparison",
           "sources": {
             "Tavily": [
               {
                 "title": "PlantCLR: contrastive self-supervised pretraining for generalizable plant disease detection",
                 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964",
                 "kind": "web excerpt",
-                "text": "We evaluate PlantCLR on PlantVillage, a controlled dataset with 38 classes and over 54,000 images, and on the Cassava Leaf Disease dataset, which contains 21,818 field images across fiv\non the Cassava Leaf Disease dataset, which contains 21,818 field images across fiv"
-              },
-              {
-                "title": "http://ijeais.org/wp-content/uploads/2026/3/IJAER260303.pdf",
-                "url": "http://ijeais.org/wp-content/uploads/2026/3/IJAER260303.pdf",
-                "kind": "web excerpt",
-                "text": "models trained on laboratory or curated images often experience accuracy drops of 10-40% when tested on field-collected images due to variable illumination, complex backgrounds, occlusions, shadows, dust, different growth stages, and lower-quality smartphone cameras"
-              },
-              {
-                "title": "FedFarm: Privacy-Preserving Federated Learning for Cassava Disease Diagnosis on Smallholder Farmers' Smartphones",
-                "url": "https://dl.acm.org/doi/pdf/10.1145/3794786.3830762?download=true",
-                "kind": "web excerpt",
-                "text": ""
-              },
-              {
-                "title": "1. Introduction",
-                "url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/xml",
-                "kind": "web excerpt",
-                "text": "Using a dataset of cassava disease images taken in the field in Tanzania, we applied transfer learning to train a deep convolutional neural network to identify three diseases and two types of pest damage (or lack thereof). The best trained model accuracies were 98% for brown leaf spot (BLS), 96% for red mite damage (RMD), 95% for green mite damage (GMD), 98% for cassava brown streak disease (CBSD), and 96% for cassava mosaic disease (CMD). [...] The best model achieved an overall accuracy of 93% for data not used in the training process."
-              }
-            ],
-            "OpenAlex": [
-              {
-                "title": "Deep Learning for Image-Based Cassava Disease Detection",
-                "url": "https://openalex.org/W2735962203",
-                "kind": "abstract",
-                "year": 2017,
-                "authors": [
-                  "Amanda M. Ramcharan",
-                  "Kelsee Baranowski",
-                  "Peter McCloskey",
-                  "Babuali Ahmed",
-                  "James Peter Legg",
-                  "David P. Hughes"
-                ],
-                "doi": "10.3389/fpls.2017.01852",
-                "text": ""
-              },
-              {
-                "title": "Image\u2010based crop disease detection using machine learning",
-                "url": "https://openalex.org/W4402903746",
-                "kind": "abstract",
-                "year": 2024,
-                "authors": [
-                  "Aria Dolatabadian",
-                  "Ting Xiang Neik",
-                  "Monica F. Danilevicz",
-                  "Shriprabha R. Upadhyaya",
-                  "Jacqueline Batley",
-                  "David Edwards"
-                ],
-                "doi": "10.1111/ppa.14006",
-                "text": ""
-              },
-              {
-                "title": "Cassava Detection from UAV Images Using YOLOv5 Object Detection Model: Towards Weed Control in a Cassava Farm",
-                "url": "https://openalex.org/W4309218456",
-                "kind": "abstract",
-                "year": 2022,
-                "authors": [
-                  "Emmanuel Chibuikem Nnadozie",
-                  "Ogechukwu N. Iloanusi",
-                  "Ozoemena Anthony Ani",
-                  "Kang Yu"
-                ],
-                "doi": "10.1101/2022.11.16.516748",
-                "text": ""
-              },
-              {
-                "title": "A comparison of ImageJ and machine learning based image analysis methods to measure cassava bacterial blight disease severity",
-                "url": "https://openalex.org/W4283206957",
-                "kind": "abstract",
-                "year": 2022,
-                "authors": [
-                  "Kiona Elliott",
-                  "Jeffrey C. Berry",
-                  "Hobin Kim",
-                  "Rebecca S Bart"
-                ],
-                "doi": "10.1186/s13007-022-00906-x",
-                "text": ""
-              }
-            ]
-          },
-          "findings": [
-            {
-              "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-              "status": "covered",
-              "claim": "On a Tanzanian field-collected cassava image dataset, transfer learning with a deep CNN achieved 98% for BLS, 96% for RMD, 95% for GMD, 98% for CBSD, and 96% for CMD, with 93% overall accuracy on data not used in training.",
-              "passage": "Using a dataset of cassava disease images taken in the field in Tanzania, we applied transfer learning to train a deep convolutional neural network to identify three diseases and two types of pest damage (or lack thereof). The best trained model accuracies were 98% for brown leaf spot (BLS), 96% for red mite damage (RMD), 95% for green mite damage (GMD), 98% for cassava brown streak disease (CBSD), and 96% for cassava mosaic disease (CMD). [...] The best model achieved an overall accuracy of 93% for data not used in the training process.",
-              "requirement_id": "R4",
-              "page": null,
-              "key_finding": true,
-              "source_url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/xml"
-            },
-            {
-              "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-              "status": "partial",
-              "claim": "According to a review excerpt, models trained on laboratory or curated images often experience accuracy drops of 10\u201340% when tested on field-collected images due to variable illumination, complex backgrounds, occlusions, shadows, dust, growth stages, and lower-quality smartphone cameras.",
-              "passage": "models trained on laboratory or curated images often experience accuracy drops of 10-40% when tested on field-collected images due to variable illumination, complex backgrounds, occlusions, shadows, dust, different growth stages, and lower-quality smartphone cameras",
-              "requirement_id": "R6",
-              "page": null,
-              "key_finding": false,
-              "source_url": "http://ijeais.org/wp-content/uploads/2026/3/IJAER260303.pdf"
-            }
-          ],
-          "comparisons": []
-        },
-        {
-          "query": "cassava disease detection field images train test split farm-level evaluation leakage",
-          "next_query": "cassava leaf disease controlled laboratory PlantVillage accuracy F1 dataset split vs in-field farm images domain shift",
-          "sources": {
-            "Tavily": [
-              {
-                "title": "Deep Learning Approach to Cassava Disease Detection Using EfficientNetB0 and Image Augmentation",
-                "url": "https://www.mdpi.com/2673-4591/92/1/28",
-                "kind": "web excerpt",
-                "text": ""
-              },
-              {
-                "title": "[1707.03717] Using Transfer Learning for Image-Based Cassava Disease Detection",
-                "url": "https://ar5iv.labs.arxiv.org/html/1707.03717",
-                "kind": "web excerpt",
-                "text": "Here we investigated the potential for adapting an already trained deep learning convolutional neural network model to detect incidence of cassava disease using an in-field dataset of 2,756 images comprising 3 cassava diseases and 2 types of pest damage (or lack thereof)."
+                "text": "We evaluate PlantCLR on PlantVillage, a controlled dataset with 38 classes and over 54,000 images, and on the Cassava Leaf Disease dataset, which contains 21,818 field images across five disease classes. The proposed pipeline achieves 99.10% accuracy and 99.04% F1-score on PlantVillage, and 96.83% accuracy and 96.70% F1-score on Cassava.\nCassava Leaf Disease dataset, which contains 21,818 field images across five disease classes."
               },
               {
                 "title": "Deep Learning for Image-Based Cassava Disease Detection",
                 "url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/pdf",
                 "kind": "web excerpt",
-                "text": ""
+                "text": "For all datasets, we used the images as is, in color, and with varied backgrounds from the field in order to assess the model performance (Figure S6)."
               },
               {
-                "title": "A Mobile-Based Deep Learning Model for Cassava Disease Diagnosis",
-                "url": "https://www.academia.edu/58935683/A_Mobile_Based_Deep_Learning_Model_for_Cassava_Disease_Diagnosis",
+                "title": "Frontiers | Deep Learning for Image-Based Cassava Disease Detection",
+                "url": "https://www.doi.org/10.3389/fpls.2017.01852",
                 "kind": "web excerpt",
-                "text": "We then deploy the model in a mobile app and test its performance on mobile images and video of 720 diseased leaflets in an agricultural field in Tanzania. Within each disease category we test two levels of severity of symptoms-mild and pronounced, to assess the model performance for early detection of symptoms. In both severities we see a decrease in performance for real world images and video as measured with the F-1 score."
+                "text": "Using a dataset of cassava disease images taken in the field in Tanzania, we applied transfer learning to train a deep convolutional neural network to identify three diseases and two types of pest damage (or lack thereof). The best trained model accuracies were 98% for brown leaf spot (BLS), 96% for red mite damage (RMD), 95% for green mite damage (GMD), 98% for cassava brown streak disease (CBSD), and 96% for cassava mosaic disease (CMD). [...] The best model achieved an overall accuracy of 93% for data not used in the training process."
+              },
+              {
+                "title": "Frontiers | Deep Learning for Image-Based Cassava Disease Detection",
+                "url": "https://www.frontiersin.org/articles/10.3389/fpls.2017.01852/full",
+                "kind": "web excerpt",
+                "text": "Both datasets comprised six class labels assigned manually based on in-field diagnoses by cassava disease experts from IITA.\nBoth datasets were tested to shed light on model performance with images of full leaves but fewer images versus cropped leaves with more images. The underlying assumption was that the cropped leaf images (leaflet cassava dataset) would improve model performance to correctly identify a disease as the dataset was larger."
               }
             ],
             "OpenAlex": [
               {
-                "title": "Reliability-oriented multimodal visual inspection for aquatic disease screening in degraded field images",
-                "url": "https://openalex.org/W7203705591",
+                "title": "Machine Learning and Deep Learning for Plant Disease Classification and Detection",
+                "url": "https://openalex.org/W4387682130",
                 "kind": "abstract",
-                "year": 2026,
+                "year": 2023,
                 "authors": [
-                  "Hoang-Tu Vo",
-                  "Vinh Dinh Nguyen",
-                  "Huu-Hoa Nguyen"
+                  "Vasileios Balafas",
+                  "Emmanouil Karantoumanis",
+                  "Malamati D. Louta",
+                  "\u039d\u03b9\u03ba\u03cc\u03bb\u03b1\u03bf\u03c2 \u03a0\u03bb\u03cc\u03c3\u03ba\u03b1\u03c2"
                 ],
-                "doi": "10.1088/2631-8695/ae9b62",
-                "text": ""
+                "doi": "10.1109/access.2023.3324722",
+                "text": "We separate the studies into two main categories depending on the methodology that they use (i.e., classification or object detection)."
               },
               {
-                "title": "Cacao Plant Disease Detection and Classification",
-                "url": "https://openalex.org/W4406093697",
+                "title": "Leaf diseases detection using deep learning methods",
+                "url": "https://openalex.org/W4406032260",
                 "kind": "abstract",
                 "year": 2025,
                 "authors": [
-                  "Emmanuel Tovurawa",
-                  "Blessing Dlamini",
-                  "Stephen E. Moore",
-                  "Vukosi N. Marivate",
-                  "Abiodun Modupe"
+                  "El Houcine El Fatimi"
                 ],
-                "doi": "10.21203/rs.3.rs-5763786/v1",
+                "doi": "10.48550/arxiv.2501.00669",
                 "text": ""
               },
               {
-                "title": "Assessing maize and cassava extent and intercropping in southwest Nigeria",
-                "url": "https://openalex.org/W7147512487",
+                "title": "Convolutional Neural Networks in Detection of Plant Leaf Diseases: A Review",
+                "url": "https://openalex.org/W4290997076",
                 "kind": "abstract",
-                "year": 2026,
+                "year": 2022,
                 "authors": [
-                  "John Uponi",
-                  "William Alabi",
-                  "Tunrayo Alabi",
-                  "Bhoktear Khan",
-                  "Hanan Abou Ali",
-                  "Oluseun Adeluyi",
-                  "Olawale Emmanuel Olayide",
-                  "Adebowale Daniel Adebayo",
-                  "Catherine Nakalembe",
-                  "Kyle Frankel Davis"
+                  "B\u00fclent Tu\u011frul",
+                  "Elhoucine Elfatimi",
+                  "Recep Eryi\u011fit"
                 ],
-                "doi": "10.1088/2976-601x/ae596b",
+                "doi": "10.3390/agriculture12081192",
                 "text": ""
               },
               {
-                "title": "A field-acquired annotated dataset for robust and generalizable pomegranate disease detection using generative learning",
-                "url": "https://openalex.org/W7213263030",
+                "title": "Cross-comparative review of Machine learning for plant disease detection: apple, cassava, cotton and potato plants",
+                "url": "https://openalex.org/W4396853859",
                 "kind": "abstract",
-                "year": 2026,
+                "year": 2024,
                 "authors": [
-                  "Rutuja Magar",
-                  "Nilkanth Mukund Deshpande",
-                  "Swati Sharma"
+                  "James Daniel Omaye",
+                  "Emeka Ogbuju",
+                  "Grace Ataguba",
+                  "Oluwayemisi Jaiyeoba",
+                  "Joseph Aneke",
+                  "Francisca Onaolapo Oladipo"
                 ],
-                "doi": "10.1186/s12870-026-09854-3",
+                "doi": "10.1016/j.aiia.2024.04.002",
                 "text": ""
               }
             ]
           },
           "findings": [
             {
-              "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
               "status": "covered",
-              "claim": "On a Tanzanian field-collected cassava image dataset, transfer learning with a deep CNN achieved 98% for BLS, 96% for RMD, 95% for GMD, 98% for CBSD, and 96% for CMD, with 93% overall accuracy on data not used in training.",
-              "passage": "Using a dataset of cassava disease images taken in the field in Tanzania, we applied transfer learning to train a deep convolutional neural network to identify three diseases and two types of pest damage (or lack thereof). The best trained model accuracies were 98% for brown leaf spot (BLS), 96% for red mite damage (RMD), 95% for green mite damage (GMD), 98% for cassava brown streak disease (CBSD), and 96% for cassava mosaic disease (CMD). [...] The best model achieved an overall accuracy of 93% for data not used in the training process.",
-              "requirement_id": "R4",
+              "claim": "PlantCLR reports 96.83% accuracy and 96.70% F1-score on the field-image Cassava Leaf Disease dataset (21,818 field images) versus 99.10% accuracy and 99.04% F1-score on the controlled PlantVillage benchmark, but these are in-domain results for different datasets and tasks, not a matched controlled-versus-field evaluation.",
+              "passage": "We evaluate PlantCLR on PlantVillage, a controlled dataset with 38 classes and over 54,000 images, and on the Cassava Leaf Disease dataset, which contains 21,818 field images across five disease classes. The proposed pipeline achieves 99.10% accuracy and 99.04% F1-score on PlantVillage, and 96.83% accuracy and 96.70% F1-score on Cassava.",
+              "requirement_id": "R1",
               "page": null,
               "key_finding": true,
-              "source_url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/xml"
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964"
             },
             {
-              "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
               "status": "partial",
-              "claim": "According to a review excerpt, models trained on laboratory or curated images often experience accuracy drops of 10\u201340% when tested on field-collected images due to variable illumination, complex backgrounds, occlusions, shadows, dust, growth stages, and lower-quality smartphone cameras.",
-              "passage": "models trained on laboratory or curated images often experience accuracy drops of 10-40% when tested on field-collected images due to variable illumination, complex backgrounds, occlusions, shadows, dust, different growth stages, and lower-quality smartphone cameras",
-              "requirement_id": "R6",
-              "page": null,
-              "key_finding": false,
-              "source_url": "http://ijeais.org/wp-content/uploads/2026/3/IJAER260303.pdf"
-            },
-            {
-              "objective": "Identify studies reporting cassava disease detection performance on controlled (lab/dataset) leaf images",
-              "status": "partial",
-              "claim": "PlantCLR is evaluated on the Cassava Leaf Disease dataset of 21,818 field images across five classes, not on a controlled laboratory dataset, so it provides dataset-scale context but no controlled-image accuracy.",
-              "passage": "We evaluate PlantCLR on PlantVillage, a controlled dataset with 38 classes and over 54,000 images, and on the Cassava Leaf Disease dataset, which contains 21,818 field images across fiv",
+              "claim": "A Tanzanian field-image study using varied field backgrounds reports 93% overall accuracy on held-out data, with class accuracies from 95% to 98%, but it reports no matched controlled leaf-image result for comparison.",
+              "passage": "Using a dataset of cassava disease images taken in the field in Tanzania, we applied transfer learning to train a deep convolutional neural network to identify three diseases and two types of pest damage (or lack thereof). The best trained model accuracies were 98% for brown leaf spot (BLS), 96% for red mite damage (RMD), 95% for green mite damage (GMD), 98% for cassava brown streak disease (CBSD), and 96% for cassava mosaic disease (CMD). [...] The best model achieved an overall accuracy of 93% for data not used in the training process.",
               "requirement_id": "R1",
               "page": null,
               "key_finding": false,
+              "source_url": "https://www.doi.org/10.3389/fpls.2017.01852"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "partial",
+              "claim": "Cassava field datasets were used as-is in color with varied backgrounds to assess model performance, indicating that background clutter is present in field evaluation without quantifying its separate effect on metrics.",
+              "passage": "For all datasets, we used the images as is, in color, and with varied backgrounds from the field in order to assess the model performance (Figure S6).",
+              "requirement_id": "R2",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/pdf"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "covered",
+              "claim": "The field cassava datasets each comprised six manually labeled classes assigned by IITA disease experts from in-field diagnoses, covering three disease classes, two mite damage classes, and one healthy class.",
+              "passage": "Both datasets comprised six class labels assigned manually based on in-field diagnoses by cassava disease experts from IITA.",
+              "requirement_id": "R3",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://www.frontiersin.org/articles/10.3389/fpls.2017.01852/full"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "covered",
+              "claim": "One field cassava dataset contains 21,818 images across five disease classes.",
+              "passage": "Cassava Leaf Disease dataset, which contains 21,818 field images across five disease classes.",
+              "requirement_id": "R3",
+              "page": null,
+              "key_finding": false,
               "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964"
             },
             {
-              "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
-              "status": "covered",
-              "claim": "An in-field Tanzanian dataset of 2,756 cassava images spanning three diseases and two pest-damage classes was used with varied field backgrounds to assess transfer-learning CNN performance.",
-              "passage": "Here we investigated the potential for adapting an already trained deep learning convolutional neural network model to detect incidence of cassava disease using an in-field dataset of 2,756 images comprising 3 cassava diseases and 2 types of pest damage (or lack thereof).",
+              "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+              "status": "partial",
+              "claim": "The Tanzanian field study evaluated full leaves with fewer images against cropped leaves with more images to test whether dataset size and framing affected disease identification, indicating that image framing and dataset composition differ across reported results.",
+              "passage": "Both datasets were tested to shed light on model performance with images of full leaves but fewer images versus cropped leaves with more images. The underlying assumption was that the cropped leaf images (leaflet cassava dataset) would improve model performance to correctly identify a disease as the dataset was larger.",
               "requirement_id": "R4",
               "page": null,
               "key_finding": false,
-              "source_url": "https://ar5iv.labs.arxiv.org/html/1707.03717"
+              "source_url": "https://www.frontiersin.org/articles/10.3389/fpls.2017.01852/full"
             },
             {
-              "objective": "Assess the conditions and results reported for cassava disease detection on in-field farm images",
+              "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
               "status": "partial",
-              "claim": "A mobile cassava app tested on 720 diseased leaflets in a Tanzanian field reported decreased F-1 performance on real-world images and video at both mild and pronounced severity levels.",
-              "passage": "We then deploy the model in a mobile app and test its performance on mobile images and video of 720 diseased leaflets in an agricultural field in Tanzania. Within each disease category we test two levels of severity of symptoms-mild and pronounced, to assess the model performance for early detection of symptoms. In both severities we see a decrease in performance for real world images and video as measured with the F-1 score.",
-              "requirement_id": "R6",
-              "page": null,
-              "key_finding": true,
-              "source_url": "https://www.academia.edu/58935683/A_Mobile_Based_Deep_Learning_Model_for_Cassava_Disease_Diagnosis"
-            },
-            {
-              "objective": "Determine whether accuracy metrics across studies are directly comparable given differences in datasets, classes, splits, and evaluation protocols",
-              "status": "covered",
-              "claim": "The Cassava Leaf Disease benchmark contains 21,818 field images across five classes, a different dataset, class count, and scale from the Tanzanian six-class dataset, supporting non-comparability of raw accuracy figures.",
-              "passage": "on the Cassava Leaf Disease dataset, which contains 21,818 field images across fiv",
-              "requirement_id": "R7",
+              "claim": "The reviewed literature separates plant disease studies by methodology into classification versus object detection and reports separate computational results for those tasks, indicating that task framing differs across studies.",
+              "passage": "We separate the studies into two main categories depending on the methodology that they use (i.e., classification or object detection).",
+              "requirement_id": "R5",
               "page": null,
               "key_finding": false,
-              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964"
+              "source_url": "https://openalex.org/W4387682130"
             }
           ],
-          "comparisons": []
-        }
-      ]
-    },
-    "3": {
-      "scope": "Locate the original PlantVillage Nuru field evaluation and verify whether it compared single-leaf images with multiple leaves from the same plant, reporting accuracy for each setup only where directly confirmable.",
-      "objectives": [
-        "Identify the original PlantVillage Nuru field evaluation",
-        "Verify the leaf-sampling comparison and report accuracy by setup"
-      ],
-      "requirements": [
-        {
-          "objective": "Identify the original PlantVillage Nuru field evaluation",
-          "need": "Primary peer-reviewed or program report identifying the original field evaluation and its sample, location, and date.",
-          "comparison": false
+          "comparisons": [
+            {
+              "requirement_id": "R1",
+              "relation": "incomparable",
+              "source_urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964",
+                "https://www.doi.org/10.3389/fpls.2017.01852"
+              ]
+            }
+          ]
         },
         {
-          "objective": "Verify the leaf-sampling comparison and report accuracy by setup",
-          "need": "Direct statement of whether one leaf or several leaves from the same plant were tested and, if available, accuracy for each setup.",
-          "comparison": false
-        },
-        {
-          "objective": "Verify the leaf-sampling comparison and report accuracy by setup",
-          "need": "Flag any accuracy figure not directly verifiable in the original report or an authoritative source.",
-          "comparison": false
-        }
-      ],
-      "passes": [
-        {
-          "query": "PlantVillage Nuru field evaluation single leaf versus multiple leaves same plant accuracy",
-          "next_query": "PlantVillage Nuru cassava field evaluation single leaf versus multiple leaves per plant accuracy by setup",
+          "query": "cassava disease detection controlled lab images versus field images accuracy F1 cross-dataset benchmark comparison",
+          "next_query": "cassava disease detection lab-to-field accuracy gap domain shift class imbalance metric comparability field images",
           "sources": {
             "Tavily": [
               {
-                "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava\u2013CMD and CBSD",
-                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775399",
+                "title": "Innocent Nyalala",
+                "url": "https://saaillab.github.io/dgs-bench/assets/dgs_bench_dli2026.pdf",
+                "kind": "web excerpt",
+                "text": "The accuracy paradox, where a majority-class-only classifier out- performs a trained model in aggregate accuracy, is well established [Provost and Fawcett, 2000; Brodersen et al., 2010]."
+              },
+              {
+                "title": "DGS-Bench (DLI 2026 Best Poster) | SAAIL Lab \u00b7 IIT Madras Zanzibar",
+                "url": "https://saaillab.github.io/dgs-bench",
                 "kind": "web excerpt",
                 "text": ""
               },
               {
+                "title": "PALM-Net: Population-aware leaf disease multilinear network for robust plant disease detection | Journal of King Saud University Computer and Information Sciences | Springer Nature Link",
+                "url": "https://link.springer.com/article/10.1007/s44443-026-01373-3",
+                "kind": "web excerpt",
+                "text": "PALM-Net obtained a Top-1 accuracy of 99.32% on the PlantVillage dataset, 84.56% on the Cassava dataset, and 97.44% on the Tomato dataset.\nPlantVillage, where images show isolated leaves against white backgrounds under controlled light, and the Cassava Leaf Disease Dataset, comprising 26,220 images collected from farmers\u2019 fields in Uganda under uncontrolled conditions including variable sunlight, heterogeneous soil backgrounds, background vegetation, partial leaf occlusion, and mixed-age foliage."
+              }
+            ],
+            "OpenAlex": [
+              {
+                "title": "A Unified Self-Supervised Framework for Plant Disease Detection on Laboratory and In-Field Images",
+                "url": "https://openalex.org/W4413796203",
+                "kind": "abstract",
+                "year": 2025,
+                "authors": [
+                  "Xiaoli Huan",
+                  "Bernard K. Chen",
+                  "Hong Zhou"
+                ],
+                "doi": "10.3390/electronics14173410",
+                "text": "Experimental results on the challenging PlantDoc dataset demonstrate that our model achieves an accuracy of 77.82%, with macro-averaged precision, recall, and F1-score of 80.00%, 78.24%, and 77.48%, respectively\u2014on par with or exceeding most state-of-the-art supervised and self-supervised approaches. Furthermore, when fine-tuned on the PlantVillage dataset, the pretrained model attains 99.85% accuracy, highlighting its strong cross-domain"
+              },
+              {
+                "title": "Recent advances in plant disease detection: challenges and opportunities",
+                "url": "https://openalex.org/W4415618656",
+                "kind": "abstract",
+                "year": 2025,
+                "authors": [
+                  "Muhammad Shafay",
+                  "Taimur Hassan",
+                  "Muhammad Owais",
+                  "Irfan Hussain",
+                  "Sajid Gul Khawaja",
+                  "Lakmal D. Seneviratne",
+                  "Naoufel Werghi"
+                ],
+                "doi": "10.1186/s13007-025-01450-0",
+                "text": ""
+              },
+              {
+                "title": "Pseudo high-frequency boosts the generalization of a convolutional neural network for cassava disease detection",
+                "url": "https://openalex.org/W4311357355",
+                "kind": "abstract",
+                "year": 2022,
+                "authors": [
+                  "Jiayu Zhang",
+                  "Chao Qi",
+                  "Peter Mecha",
+                  "Yi Zuo",
+                  "Zongyou Ben",
+                  "Haolu Liu",
+                  "Kunjie Chen"
+                ],
+                "doi": "10.1186/s13007-022-00969-w",
+                "text": ""
+              },
+              {
+                "title": "LeafNet and LeafBench: A large-scale image\u2013text dataset and a visual question answering benchmark for plant disease recognition with vision\u2013language models",
+                "url": "https://openalex.org/W7129480583",
+                "kind": "abstract",
+                "year": 2026,
+                "authors": [
+                  "Khang Nguyen Quoc",
+                  "Phuong D. Dao",
+                  "Luyl-Da Quach"
+                ],
+                "doi": "10.1016/j.compag.2026.112780",
+                "text": ""
+              }
+            ]
+          },
+          "findings": [
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "covered",
+              "claim": "PlantCLR reports 96.83% accuracy and 96.70% F1-score on the field-image Cassava Leaf Disease dataset (21,818 field images) versus 99.10% accuracy and 99.04% F1-score on the controlled PlantVillage benchmark, but these are in-domain results for different datasets and tasks, not a matched controlled-versus-field evaluation.",
+              "passage": "We evaluate PlantCLR on PlantVillage, a controlled dataset with 38 classes and over 54,000 images, and on the Cassava Leaf Disease dataset, which contains 21,818 field images across five disease classes. The proposed pipeline achieves 99.10% accuracy and 99.04% F1-score on PlantVillage, and 96.83% accuracy and 96.70% F1-score on Cassava.",
+              "requirement_id": "R1",
+              "page": null,
+              "key_finding": true,
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "partial",
+              "claim": "A Tanzanian field-image study using varied field backgrounds reports 93% overall accuracy on held-out data, with class accuracies from 95% to 98%, but it reports no matched controlled leaf-image result for comparison.",
+              "passage": "Using a dataset of cassava disease images taken in the field in Tanzania, we applied transfer learning to train a deep convolutional neural network to identify three diseases and two types of pest damage (or lack thereof). The best trained model accuracies were 98% for brown leaf spot (BLS), 96% for red mite damage (RMD), 95% for green mite damage (GMD), 98% for cassava brown streak disease (CBSD), and 96% for cassava mosaic disease (CMD). [...] The best model achieved an overall accuracy of 93% for data not used in the training process.",
+              "requirement_id": "R1",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://www.doi.org/10.3389/fpls.2017.01852"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "partial",
+              "claim": "Cassava field datasets were used as-is in color with varied backgrounds to assess model performance, indicating that background clutter is present in field evaluation without quantifying its separate effect on metrics.",
+              "passage": "For all datasets, we used the images as is, in color, and with varied backgrounds from the field in order to assess the model performance (Figure S6).",
+              "requirement_id": "R2",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/pdf"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "covered",
+              "claim": "The field cassava datasets each comprised six manually labeled classes assigned by IITA disease experts from in-field diagnoses, covering three disease classes, two mite damage classes, and one healthy class.",
+              "passage": "Both datasets comprised six class labels assigned manually based on in-field diagnoses by cassava disease experts from IITA.",
+              "requirement_id": "R3",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://www.frontiersin.org/articles/10.3389/fpls.2017.01852/full"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "covered",
+              "claim": "One field cassava dataset contains 21,818 images across five disease classes.",
+              "passage": "Cassava Leaf Disease dataset, which contains 21,818 field images across five disease classes.",
+              "requirement_id": "R3",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964"
+            },
+            {
+              "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+              "status": "partial",
+              "claim": "The Tanzanian field study evaluated full leaves with fewer images against cropped leaves with more images to test whether dataset size and framing affected disease identification, indicating that image framing and dataset composition differ across reported results.",
+              "passage": "Both datasets were tested to shed light on model performance with images of full leaves but fewer images versus cropped leaves with more images. The underlying assumption was that the cropped leaf images (leaflet cassava dataset) would improve model performance to correctly identify a disease as the dataset was larger.",
+              "requirement_id": "R4",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://www.frontiersin.org/articles/10.3389/fpls.2017.01852/full"
+            },
+            {
+              "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+              "status": "partial",
+              "claim": "The reviewed literature separates plant disease studies by methodology into classification versus object detection and reports separate computational results for those tasks, indicating that task framing differs across studies.",
+              "passage": "We separate the studies into two main categories depending on the methodology that they use (i.e., classification or object detection).",
+              "requirement_id": "R5",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://openalex.org/W4387682130"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "partial",
+              "claim": "PALM-Net reported 99.32% Top-1 accuracy on the controlled PlantVillage dataset and 84.56% on the Cassava Leaf Disease Dataset of farmers' fields in Uganda with uncontrolled conditions, but these figures come from separate dataset evaluations rather than a matched controlled-versus-field protocol.",
+              "passage": "PALM-Net obtained a Top-1 accuracy of 99.32% on the PlantVillage dataset, 84.56% on the Cassava dataset, and 97.44% on the Tomato dataset.",
+              "requirement_id": "R1",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://link.springer.com/article/10.1007/s44443-026-01373-3"
+            },
+            {
+              "objective": "Establish the reported performance gap between controlled leaf images and farm-captured images in cassava disease detection studies",
+              "status": "covered",
+              "claim": "The Cassava Leaf Disease Dataset used in PALM-Net comprises 26,220 field images from Ugandan farmers' fields under uncontrolled conditions including variable sunlight, heterogeneous soil backgrounds, background vegetation, partial leaf occlusion, and mixed-age foliage, whereas PlantVillage images show isolated leaves against white backgrounds under controlled light.",
+              "passage": "PlantVillage, where images show isolated leaves against white backgrounds under controlled light, and the Cassava Leaf Disease Dataset, comprising 26,220 images collected from farmers\u2019 fields in Uganda under uncontrolled conditions including variable sunlight, heterogeneous soil backgrounds, background vegetation, partial leaf occlusion, and mixed-age foliage.",
+              "requirement_id": "R3",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://link.springer.com/article/10.1007/s44443-026-01373-3"
+            },
+            {
+              "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+              "status": "covered",
+              "claim": "DGS-Bench reports that evaluation under natural class imbalance can produce an accuracy paradox, where a majority-class-only classifier outperforms a trained model in aggregate accuracy, so raw accuracy figures across class-imbalanced field datasets cannot be interpreted as directly comparable.",
+              "passage": "The accuracy paradox, where a majority-class-only classifier out- performs a trained model in aggregate accuracy, is well established [Provost and Fawcett, 2000; Brodersen et al., 2010].",
+              "requirement_id": "R5",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://saaillab.github.io/dgs-bench/assets/dgs_bench_dli2026.pdf"
+            },
+            {
+              "objective": "Assess whether accuracy figures across these studies are directly comparable given differences in datasets, protocols, and evaluation metrics",
+              "status": "partial",
+              "claim": "A unified self-supervised framework reported 77.82% accuracy with 77.48% macro-F1 on PlantDoc and 99.85% accuracy when fine-tuned on PlantVillage, indicating a large cross-domain accuracy difference for the same model, though PlantDoc is not specific to cassava.",
+              "passage": "Experimental results on the challenging PlantDoc dataset demonstrate that our model achieves an accuracy of 77.82%, with macro-averaged precision, recall, and F1-score of 80.00%, 78.24%, and 77.48%, respectively\u2014on par with or exceeding most state-of-the-art supervised and self-supervised approaches. Furthermore, when fine-tuned on the PlantVillage dataset, the pretrained model attains 99.85% accuracy, highlighting its strong cross-domain",
+              "requirement_id": "R6",
+              "page": null,
+              "key_finding": false,
+              "source_url": "https://openalex.org/W4413796203"
+            }
+          ],
+          "comparisons": [
+            {
+              "requirement_id": "R1",
+              "relation": "incomparable",
+              "source_urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964",
+                "https://www.doi.org/10.3389/fpls.2017.01852"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "scope": "Verify the original PlantVillage Nuru field evaluation, specifically whether it compared one leaf versus multiple leaves per plant and the accuracy reported for each setup.",
+      "objectives": [
+        "Identify the original PlantVillage Nuru field evaluation publication and its experimental protocol",
+        "Verify whether the evaluation compared single-leaf and multi-leaf-per-plant image setups and extract reported accuracies for each"
+      ],
+      "requirements": [
+        {
+          "objective": "Identify the original PlantVillage Nuru field evaluation publication and its experimental protocol",
+          "need": "Primary source describing the Nuru field evaluation, including study design, location, crop, and sample/leaf collection procedure",
+          "comparison": false
+        },
+        {
+          "objective": "Verify whether the evaluation compared single-leaf and multi-leaf-per-plant image setups and extract reported accuracies for each",
+          "need": "Explicit protocol detail on whether images were of one leaf or several leaves from the same plant, with separate accuracy figures per setup if reported",
+          "comparison": false
+        },
+        {
+          "objective": "Verify whether the evaluation compared single-leaf and multi-leaf-per-plant image setups and extract reported accuracies for each",
+          "need": "Confirmation of any single-leaf or multi-leaf accuracy claim; flag as unconfirmed if the source does not report a distinguishable figure",
+          "comparison": false
+        },
+        {
+          "objective": "Verify whether the evaluation compared single-leaf and multi-leaf-per-plant image setups and extract reported accuracies for each",
+          "need": "Whether a fair head-to-head comparison of single-leaf versus multi-leaf-per-plant setups was conducted, with matched conditions",
+          "comparison": true
+        }
+      ],
+      "passes": [
+        {
+          "query": "PlantVillage Nuru field evaluation one leaf versus multiple leaves same plant accuracy",
+          "next_query": "PlantVillage Nuru cassava field evaluation single leaf versus six leaves per plant accuracy percentage CMD CBSD CGM protocol",
+          "sources": {
+            "Tavily": [
+              {
+                "title": "Frontiers | Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava\u2013CMD and CBSD",
+                "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.590889/full",
+                "kind": "web excerpt",
+                "text": "The same process was repeated for lower leaves where the one-leaf comparison was done using the first of the lower leaves, the two-leaf comparison using two lower leaves, and the three-leaf comparison using three lower leaves. Finally, for each of the three conditions (CMD, CBSD, and CGM), percentage matches between expert and PlantVillage Nuru were calculated when using between one and six leaves. The one-leaf comparison used the top upper leaf only."
+              },
+              {
                 "title": "Evaluation of the accuracy of a smartphone-based artificial intelligence system, PlantVillage Nuru, in diagnosing of the viral diseases of cassava | bioRxiv",
-                "url": "https://www.biorxiv.org/content/10.1101/2020.01.26.919449v3",
+                "url": "https://www.biorxiv.org/content/10.1101/2020.01.26.919449.full",
                 "kind": "web excerpt",
                 "text": ""
               },
@@ -381,7 +485,7 @@
                 "title": "Frontiers | Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava\u2013CMD and CBSD",
                 "url": "https://www.frontiersin.org/articles/10.3389/fpls.2020.590889/full",
                 "kind": "web excerpt",
-                "text": "The present study evaluates the effectiveness of PlantVillage Nuru for in-field diagnosis of the viral diseases of cassava and compares its accuracy to that of researchers, agricultural extension officers and farmers."
+                "text": ""
               },
               {
                 "title": "2. PlantVillage+ (formerly PlantVillage Nuru) \u2014 Responsible AI Deployments in the Global South \u00b7 AIFOD Rankings 2027",
@@ -408,7 +512,7 @@
                   "James Peter Legg"
                 ],
                 "doi": "10.3389/fpls.2020.590889",
-                "text": "Nuru could diagnose symptoms of cassava diseases at a higher accuracy (65% in 2020) than the agricultural extension agents (40-58%) and farmers (18-31%). Nuru's accuracy in diagnosing cassava disease and pest symptoms, in the field, was enhanced significantly by increasing the number of leaves assessed to six leaves per plant (74-88%)."
+                "text": "Nuru's accuracy in diagnosing cassava disease and pest symptoms, in the field, was enhanced significantly by increasing the number of leaves assessed to six leaves per plant (74-88%)."
               },
               {
                 "title": "Tomato Doctor: An AI Advisory System for tomato leaf disease detection and retrieval-augmented agronomic guidance for smallholder tomato production",
@@ -419,6 +523,19 @@
                   "Newton Anguyi",
                   "Timothy Opifudrira"
                 ],
+                "text": ""
+              },
+              {
+                "title": "Real-Time Plant Disease Detection by AI",
+                "url": "https://openalex.org/W4413285187",
+                "kind": "abstract",
+                "year": 2025,
+                "authors": [
+                  "Ahmed Kuwait Mohammed",
+                  "Yasir Abdulameer Nayyef",
+                  "Hassan Naeem Tuama"
+                ],
+                "doi": "10.59324/ejeba.2025.2(4).05",
                 "text": ""
               },
               {
@@ -433,166 +550,84 @@
                   "Anicet Tadonkemwa",
                   "Dongmo Wilfried",
                   "Hyppolite Tapamo",
-                  "Marcellin Nkenlifack"
+                  "Marcellin Julius Antonio Nkenlifack"
                 ],
                 "doi": "10.1109/access.2023.3263042",
-                "text": ""
-              },
-              {
-                "title": "Framework for deep learning diagnosis of plant disorders in horticultural crops: From data collection tools to user-friendly web and mobile apps",
-                "url": "https://openalex.org/W4404454089",
-                "kind": "abstract",
-                "year": 2024,
-                "authors": [
-                  "Ma. Luisa Buchaillot",
-                  "Jos\u00e9 A. Fernandez-Gallego",
-                  "Henda Mahmoudi",
-                  "Sumitha Thushar",
-                  "Amna Abdulnoor Aljanaahi",
-                  "Sherzod Kosimov",
-                  "Zied Hammami",
-                  "Ghazi Al Jabri",
-                  "Alexandra La Cruz Puente",
-                  "Alexi Akl",
-                  "Ma Isabel Trillas",
-                  "J. L. Araus",
-                  "Shawn C. Kefauver"
-                ],
-                "doi": "10.1016/j.ecoinf.2024.102900",
                 "text": ""
               }
             ]
           },
-          "findings": [
-            {
-              "objective": "Identify the original PlantVillage Nuru field evaluation",
-              "status": "covered",
-              "claim": "The peer-reviewed field evaluation assessed PlantVillage Nuru in-field on cassava and compared its diagnosis with researchers, extension officers, and farmers.",
-              "passage": "The present study evaluates the effectiveness of PlantVillage Nuru for in-field diagnosis of the viral diseases of cassava and compares its accuracy to that of researchers, agricultural extension officers and farmers.",
-              "requirement_id": "R1",
-              "page": null,
-              "key_finding": true,
-              "source_url": "https://www.frontiersin.org/articles/10.3389/fpls.2020.590889/full"
-            },
-            {
-              "objective": "Verify the leaf-sampling comparison and report accuracy by setup",
-              "status": "covered",
-              "claim": "The abstract reports that Nuru's field accuracy was 65% in 2020 and increased significantly to 74\u201388% when six leaves per plant were assessed; these aggregate figures are directly supported by the named peer-reviewed article.",
-              "passage": "Nuru could diagnose symptoms of cassava diseases at a higher accuracy (65% in 2020) than the agricultural extension agents (40-58%) and farmers (18-31%). Nuru's accuracy in diagnosing cassava disease and pest symptoms, in the field, was enhanced significantly by increasing the number of leaves assessed to six leaves per plant (74-88%).",
-              "requirement_id": "R3",
-              "page": null,
-              "key_finding": false,
-              "source_url": "https://openalex.org/W3113371535"
-            }
-          ],
+          "findings": [],
           "comparisons": []
         },
         {
-          "query": "PlantVillage Nuru cassava field evaluation single leaf versus multiple leaves per plant accuracy by setup",
-          "next_query": "PlantVillage Nuru cassava field evaluation one leaf versus six leaves per plant accuracy 2020",
+          "query": "PlantVillage Nuru cassava field evaluation single leaf versus six leaves per plant accuracy percentage CMD CBSD CGM protocol",
+          "next_query": "PlantVillage Nuru cassava one leaf versus six leaves per plant accuracy CMD CBSD CGM field evaluation",
           "sources": {
             "Tavily": [
               {
-                "title": "Plant pest surveillance: from satellites to molecules",
-                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166340",
+                "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava\u2013CMD and CBSD",
+                "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7775399",
                 "kind": "web excerpt",
-                "text": "Mrisho et al.  and Ramcharan et al.  showed that the in-field accuracy of PlantVillage Nuru using one leaf (21\u201359%) was lower than the on-screen accuracy (43\u201381%). When the number of leaves inspected by PlantVillage Nuru was increased to six per plant, however, accuracy increased to 93% for cassava mosaic disease, 73% for cassava br"
+                "text": "An investigation was conducted in East Africa to evaluate the effectiveness of Nuru as a diagnostic tool by comparing the ability of Nuru, cassava experts (researchers trained on cassava pests and diseases), agricultural extension officers and farmers to correctly identify symptoms of cassava mosaic disease (CMD), cassava brown streak disease (CBSD) and the damage caused by cassava green mites (CGM). [...] The diagnosis capability of Nuru and that of the assessed individuals was determined by inspecting cassava plants and by using the cassava symptom recognition assessment tool (CaSRAT) to score images of cassava leaves, based on the symptoms present."
               },
               {
-                "title": "Evaluation of the accuracy of a smartphone-based artificial intelligence system, PlantVillage Nuru, in diagnosing of the viral diseases of cassava | bioRxiv",
-                "url": "https://www.biorxiv.org/content/10.1101/2020.01.26.919449.full",
+                "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava\u2013CMD and CBSD | ECHOcommunity.org",
+                "url": "https://www.echocommunity.org/en/resources/03823c46-9a3f-46aa-8510-1e97bf85ea37",
                 "kind": "web excerpt",
                 "text": ""
               },
               {
-                "title": "Accuracy of PlantVillage Nuru (PVN) in Diagnosing Cassava Diseases - Studocu",
-                "url": "https://www.studocu.com/row/document/ibadan-city-polytechnic/computer-science/accuracy-of-plantvillage-nuru-pvn-in-diagnosing-cassava-diseases/174024056",
+                "title": "Data_Sheet_4_Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava\u2013CMD and CBSD.PDF - Figshare | NLM Dataset Catalog",
+                "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0002517902",
                 "kind": "web excerpt",
                 "text": ""
               }
             ],
             "OpenAlex": [
               {
-                "title": "Computer vision and edge AI for crop health monitoring: a critical review of field validation and deployment evidence",
-                "url": "https://openalex.org/W7224473482",
+                "title": "RTB Annual Report 2019: Building for better science",
+                "url": "https://openalex.org/W3080558600",
                 "kind": "abstract",
-                "year": 2026,
+                "year": 2020,
                 "authors": [
-                  "Shyam Lal",
-                  "Poonam Kashtriya",
-                  "Pardeep Singh"
+                  "Tubers and Bananas CGIAR Research Program on Roots"
                 ],
-                "doi": "10.1007/s44584-026-00006-9",
-                "text": ""
-              },
-              {
-                "title": "Deep Learning for Plant Disease Detection and Classification on Field Images",
-                "url": "https://openalex.org/W7152640065",
-                "kind": "abstract",
-                "year": 2024,
-                "authors": [
-                  "Emmanuel Moupojou Matango"
-                ],
-                "doi": "10.70675/6c91b081z9504z442dz842fzab0592a5e598",
-                "text": ""
-              },
-              {
-                "title": "Evaluation of State-of-the-Art Deep Learning Techniques for Plant Disease and Pest Detection",
-                "url": "https://openalex.org/W4412951505",
-                "kind": "abstract",
-                "year": 2025,
-                "authors": [
-                  "MD Tausif Mallick",
-                  "Saptarshi Banerjee",
-                  "Nityananda Thakur",
-                  "Himadri Nath Saha",
-                  "Amlan Chakrabarti"
-                ],
-                "doi": "10.32604/cmc.2025.065250",
+                "doi": "10.4160/23085932/2019",
                 "text": ""
               }
             ]
           },
           "findings": [
             {
-              "objective": "Identify the original PlantVillage Nuru field evaluation",
+              "objective": "Identify the original PlantVillage Nuru field evaluation publication and its experimental protocol",
               "status": "covered",
-              "claim": "The peer-reviewed field evaluation assessed PlantVillage Nuru in-field on cassava and compared its diagnosis with researchers, extension officers, and farmers.",
-              "passage": "The present study evaluates the effectiveness of PlantVillage Nuru for in-field diagnosis of the viral diseases of cassava and compares its accuracy to that of researchers, agricultural extension officers and farmers.",
+              "claim": "The original field evaluation was conducted in East Africa and compared Nuru with cassava experts, extension officers, and farmers in identifying CMD, CBSD, and cassava green mite damage by inspecting cassava plants and scoring leaf images with CaSRAT.",
+              "passage": "An investigation was conducted in East Africa to evaluate the effectiveness of Nuru as a diagnostic tool by comparing the ability of Nuru, cassava experts (researchers trained on cassava pests and diseases), agricultural extension officers and farmers to correctly identify symptoms of cassava mosaic disease (CMD), cassava brown streak disease (CBSD) and the damage caused by cassava green mites (CGM). [...] The diagnosis capability of Nuru and that of the assessed individuals was determined by inspecting cassava plants and by using the cassava symptom recognition assessment tool (CaSRAT) to score images of cassava leaves, based on the symptoms present.",
               "requirement_id": "R1",
               "page": null,
               "key_finding": true,
-              "source_url": "https://www.frontiersin.org/articles/10.3389/fpls.2020.590889/full"
+              "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7775399"
             },
             {
-              "objective": "Verify the leaf-sampling comparison and report accuracy by setup",
+              "objective": "Verify whether the evaluation compared single-leaf and multi-leaf-per-plant image setups and extract reported accuracies for each",
               "status": "covered",
-              "claim": "The abstract reports that Nuru's field accuracy was 65% in 2020 and increased significantly to 74\u201388% when six leaves per plant were assessed; these aggregate figures are directly supported by the named peer-reviewed article.",
-              "passage": "Nuru could diagnose symptoms of cassava diseases at a higher accuracy (65% in 2020) than the agricultural extension agents (40-58%) and farmers (18-31%). Nuru's accuracy in diagnosing cassava disease and pest symptoms, in the field, was enhanced significantly by increasing the number of leaves assessed to six leaves per plant (74-88%).",
-              "requirement_id": "R3",
-              "page": null,
-              "key_finding": false,
-              "source_url": "https://openalex.org/W3113371535"
-            },
-            {
-              "objective": "Verify the leaf-sampling comparison and report accuracy by setup",
-              "status": "partial",
-              "claim": "The original abstract reports 65% field accuracy in 2020 and 74\u201388% when six leaves per plant were assessed. The excerpt does not identify 65% as single-leaf accuracy.",
-              "passage": "Nuru could diagnose symptoms of cassava diseases at a higher accuracy (65% in 2020) than the agricultural extension agents (40-58%) and farmers (18-31%). Nuru's accuracy in diagnosing cassava disease and pest symptoms, in the field, was enhanced significantly by increasing the number of leaves assessed to six leaves per plant (74-88%).",
+              "claim": "The protocol compared one-leaf through six-leaf assessments, with the one-leaf comparison using only the top upper leaf and lower-leaf comparisons using one to three lower leaves.",
+              "passage": "The same process was repeated for lower leaves where the one-leaf comparison was done using the first of the lower leaves, the two-leaf comparison using two lower leaves, and the three-leaf comparison using three lower leaves. Finally, for each of the three conditions (CMD, CBSD, and CGM), percentage matches between expert and PlantVillage Nuru were calculated when using between one and six leaves. The one-leaf comparison used the top upper leaf only.",
               "requirement_id": "R2",
               "page": null,
-              "key_finding": true,
-              "source_url": "https://openalex.org/W3113371535"
+              "key_finding": false,
+              "source_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.590889/full"
             },
             {
-              "objective": "Verify the leaf-sampling comparison and report accuracy by setup",
+              "objective": "Verify whether the evaluation compared single-leaf and multi-leaf-per-plant image setups and extract reported accuracies for each",
               "status": "covered",
-              "claim": "A secondary review's one-leaf accuracy range of 21\u201359% and six-leaf figures are not directly confirmed by the original report excerpt and should be treated cautiously.",
-              "passage": "Mrisho et al.  and Ramcharan et al.  showed that the in-field accuracy of PlantVillage Nuru using one leaf (21\u201359%) was lower than the on-screen accuracy (43\u201381%). When the number of leaves inspected by PlantVillage Nuru was increased to six per plant, however, accuracy increased to 93% for cassava mosaic disease, 73% for cassava br",
-              "requirement_id": "R3",
+              "claim": "In the field, Nuru's accuracy increased significantly when the number of leaves assessed per plant was increased to six, including 74\u201388% accuracy.",
+              "passage": "Nuru's accuracy in diagnosing cassava disease and pest symptoms, in the field, was enhanced significantly by increasing the number of leaves assessed to six leaves per plant (74-88%).",
+              "requirement_id": "R4",
               "page": null,
               "key_finding": false,
-              "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166340"
+              "source_url": "https://openalex.org/W3113371535"
             }
           ],
           "comparisons": []
@@ -601,11 +636,10 @@
     }
   },
   "followup": {
-    "answer": "The strongest reason to test these models on farms is the Tanzanian field-collected result: transfer learning with a deep CNN reported 98% for BLS, 96% for RMD, 95% for GMD, 98% for CBSD, and 96% for CMD, with 93% overall accuracy on held-out data. [4] That is direct evidence of strong performance on field images, rather than only curated ones. The broader finding that models often drop 10\u201340% when moving from laboratory/curated images to field images reinforces the need for farm testing. [2]\n\nHowever, the evidence still leaves key questions unanswered. It does not establish whether the strong field result transfers across farms or regions, because the report does not document whether evaluation separated plants, farms, or locations to avoid leakage. The studies also use different datasets, class counts, and scales, so raw accuracies cannot be compared directly. [1] There is no documented head-to-head test of the same model on controlled versus in-field images, and the controlled-image benchmark evidence is incomplete. Thus, the case for farm testing is strong, but the expected generalization across farms, the size of any domain-shift drop, and the reproducibility of the field accuracy remain unresolved.",
+    "answer": "The main limitation is that the reported accuracy numbers are not from a matched evaluation: they come from different datasets, tasks, and protocols. For example, PlantCLR reports 96.83% on the field Cassava Leaf Disease dataset versus 99.10% on the controlled PlantVillage benchmark, but those are in-domain results on different datasets rather than a same-model, same-protocol controlled-versus-field comparison. Similarly, PALM-Net reports 99.32% on PlantVillage and 84.56% on the Cassava Leaf Disease Dataset, but again these are separate dataset evaluations. The field datasets also differ in class composition, image count, background clutter, lighting, and disease diagnoses, so the gap between controlled and field accuracy cannot be attributed cleanly to field conditions alone.",
     "references": {
-      "4": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2017.01852/xml",
-      "2": "http://ijeais.org/wp-content/uploads/2026/3/IJAER260303.pdf",
-      "1": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964"
+      "1": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039964",
+      "11": "https://link.springer.com/article/10.1007/s44443-026-01373-3"
     }
   }
 }

@@ -31,8 +31,8 @@ Open the URL printed by Vite, usually http://127.0.0.1:5173/. The same command s
 Leave the app in **Demo mode**.
 
 1. Run **Compare lab and field studies**. Open **Evidence → Research History** to see the targeted second search and the gaps that remain.
-2. Choose **Explain the existing evidence**. The answer uses the saved findings without a new search.
-3. Run **Find the original Nuru study** in the same conversation. Open **Report → Build demo report** to create a printable document.
+2. Run **Find the original Nuru study** in the same conversation to gather new evidence.
+3. Choose **Summarize the main limitation**. The Planner routes the reply directly to the Responder using the saved findings.
 
 The tool timeout option lets you see how the workflow handles unavailable results.
 

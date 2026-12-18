@@ -615,7 +615,7 @@ function App(){
             </details>}
             <button className="primary" disabled={busy || opening || !question.trim()}>
               {busy?<Loader className="spinning"/>:mode==='demo'?<Play/>:<Send/>}
-              {busy?'Running…':mode==='live'?'Send':question===questions[1]?'Ask follow-up':'Run research'}
+              {busy?'Running…':mode==='live'?'Send':question===questions[2]?'Ask follow-up':'Run research'}
             </button>
           </form>}
           {!hostedDemo && (mode==='demo' ? <div className="live-prompt">

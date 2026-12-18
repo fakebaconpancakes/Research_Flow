@@ -10,7 +10,7 @@ export function playDemoEvents(events, runId) {
   function send(index) {
     const event = events[index]
     if(!event) return
-    const delay = {node_started:550,tool_started:350}[event.type] ?? 20
+    const delay = {node_started:260,tool_started:180}[event.type] ?? 20
     timer = setTimeout(()=>{
       send(index+1)
       source.onmessage?.({data:JSON.stringify({...event,run_id:runId})})

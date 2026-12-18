@@ -8,7 +8,7 @@ from .providers import Comparison, Evaluation, Finding, Plan, PlannerDecision
 
 FIXTURE = json.loads(Path(__file__).with_name("demo_fixture.json").read_text(encoding="utf-8"))
 QUESTIONS = [item["text"] for item in FIXTURE["questions"]]
-QUESTION, FOLLOWUP, NURU_QUESTION = QUESTIONS
+QUESTION, NURU_QUESTION, FOLLOWUP = QUESTIONS
 SHORTCUTS = dict(zip(("1", "2", "3"), QUESTIONS))
 PASSES = {entry["query"]: entry for research in FIXTURE["research"].values() for entry in research["passes"]}
 RESEARCH_BY_SCOPE = {research["scope"]: research for research in FIXTURE["research"].values()}
@@ -66,6 +66,8 @@ class Demo:
             return ("The recorded follow-up depends on field findings that are missing in this run. "
                     "The Evidence workspace shows which requirements the available sources support.")
         answer = CITATION.sub(lambda match: f"[{by_url[targets[match[1]]][0]}]", saved["answer"])
+        if not CITATION.search(answer):
+            return answer
         sources = "\n".join(by_url[url][1] for url in targets.values())
         return f"{answer}\n\nSources\n{sources}"
 
