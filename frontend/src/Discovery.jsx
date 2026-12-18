@@ -112,7 +112,7 @@ function loadSaved(){
   catch {return []}
 }
 
-export default function Discovery({events,evaluation,focusSource,openEvidence}){
+export default function Discovery({events,evaluation,focusSource,openEvidence,offline=false}){
   const [saved,save] = useState(loadSaved)
   const [onlySaved,filterSaved] = useState(false)
   const [query,search] = useState('')
@@ -154,7 +154,7 @@ export default function Discovery({events,evaluation,focusSource,openEvidence}){
     try {localStorage.setItem('rf-library',JSON.stringify(next));save(next)}
     catch {notify('Browser storage is unavailable.')}
   }
-  const id = openAlexId(current?.url)
+  const id = !offline && openAlexId(current?.url)
   async function discover(paper, showAll=false){
     if(loading) return
     load(true)
@@ -175,7 +175,7 @@ export default function Discovery({events,evaluation,focusSource,openEvidence}){
   function toggleReferences(paper){
     const next = referenceFocus===paper.url?'':paper.url
     setReferenceFocus(next)
-    if(next && !expanded[next] && openAlexId(next)) discover(paper)
+    if(!offline && next && !expanded[next] && openAlexId(next)) discover(paper)
   }
   const showingReferences = referenceFocus===current?.url
   return <div className="library">

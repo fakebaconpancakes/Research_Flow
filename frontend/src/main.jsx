@@ -6,6 +6,7 @@ import Discovery from './Discovery'
 import {evaluationSnapshots, hydrateEvidencePasses, isResearchTurn} from './Evidence'
 import EvidenceWorkspace from './EvidenceWorkspace'
 import ConversationReport from './ConversationReport'
+import {demoPlayback, hostedDemo, playDemoEvents} from './demoPlayback'
 import {questions as demoSteps} from '../../backend/demo_fixture.json'
 import './style.css'
 
@@ -365,6 +366,11 @@ function App(){
     }))
     update({pending:true,error:''})
     try {
+      if(hostedDemo){
+        const {reports: recorded} = await demoPlayback()
+        update({document:recorded[turns.length],pending:false})
+        return
+      }
       const response = await fetch('/runs/conversations/'+mode+'/'+encodeURIComponent(thread)+'/report',{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({turn_count:turns.length}),
@@ -404,12 +410,19 @@ function App(){
     choose('evaluator')
     setPanel('chat')
     try {
-      const response = await fetch('/runs',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({mode,thread_id:thread || undefined,question,fail:fail || undefined})})
-      const data = await response.json()
-      if(!response.ok) throw Error(typeof data.detail==='string'?data.detail:'Check your question and thread ID.')
-      setThread(data.thread_id)
-      const source = new EventSource(mode==='demo'?data.events+'?playback=true':data.events)
+      let source
+      if(hostedDemo){
+        const {steps} = await demoPlayback()
+        setThread(thread || crypto.randomUUID())
+        source = playDemoEvents(steps[questions.indexOf(question)].events,crypto.randomUUID())
+      } else {
+        const response = await fetch('/runs',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({mode,thread_id:thread || undefined,question,fail:fail || undefined})})
+        const data = await response.json()
+        if(!response.ok) throw Error(typeof data.detail==='string'?data.detail:'Check your question and thread ID.')
+        setThread(data.thread_id)
+        source = new EventSource(mode==='demo'?data.events+'?playback=true':data.events)
+      }
       stream.current = source
       source.onopen = ()=>setError('')
       source.onmessage = message=>{
@@ -450,6 +463,15 @@ function App(){
   useEffect(()=>{
     if(evidenceTurn===null || !thread) return
     const controller = new AbortController()
+    if(hostedDemo){
+      demoPlayback().then(({steps})=>{
+        const step = questions.indexOf(turns[evidenceTurn]?.question)
+        if(!controller.signal.aborted) setArchive({evidence:steps[step]?.evidence})
+      }).catch(()=>{
+        if(!controller.signal.aborted) setArchive({error:'Could not load recorded evidence.'})
+      })
+      return ()=>controller.abort()
+    }
     fetch('/runs/conversations/'+mode+'/'+encodeURIComponent(thread)+'?evidence_turn='+evidenceTurn,
       {signal:controller.signal})
       .then(response=>{
@@ -463,6 +485,7 @@ function App(){
     return ()=>controller.abort()
   },[mode,thread,evidenceRequest])
   useEffect(()=>{
+    if(hostedDemo) return
     const controller = new AbortController()
     fetch('/runs/conversations',{signal:controller.signal})
       .then(response=>{
@@ -489,7 +512,8 @@ function App(){
     <header><div className="wrap flex items-center justify-between">
       <div className="brand"><Workflow/>ResearchFlow</div>
       <div className="header-actions">
-        <ModeMenu mode={mode} disabled={busy || opening} onChange={switchMode}/>
+        {hostedDemo ? <span className="workspace-status">Demo mode</span>
+          : <ModeMenu mode={mode} disabled={busy || opening} onChange={switchMode}/>}
         <button className="new-conversation" aria-label="New conversation" title="New conversation"
           disabled={busy || opening} onClick={()=>reset(mode)}>
           <Plus aria-hidden="true"/><span>New conversation</span>
@@ -519,8 +543,8 @@ function App(){
     <main className="wrap workspace-main">
       <div className="workspace-heading">
         <h1>{{workflow:'Research workspace',evidence:'Evidence workspace',discover:'Discover papers',report:'Conversation report'}[view]}</h1>
-        <ChatHistory conversations={conversations} disabled={busy || opening} historyError={historyError}
-          openConversation={openConversation}/>
+        {!hostedDemo && <ChatHistory conversations={conversations} disabled={busy || opening} historyError={historyError}
+          openConversation={openConversation}/>}
       </div>
       {error && <p role="alert">{error}</p>}
       {view==='report' && <ConversationReport key={reportKey} turns={turns} busy={busy} mode={mode}
@@ -536,7 +560,7 @@ function App(){
           busy && !snapshots.length?'Waiting for the first evaluation…':''}/>}
       <div hidden={view!=='discover'}><Discovery key={thread+'/'+(evidenceTurn ?? events[0]?.run_id ?? '')}
         events={evidenceTurn===null?events:[]} evaluation={paperEvaluation} focusSource={paperFocus}
-        openEvidence={openPaperEvidence}/></div>
+        openEvidence={openPaperEvidence} offline={hostedDemo}/></div>
       {view==='workflow' && <div className="workspace">
         <div className="left">
           <div className="panel workflow-panel">
@@ -574,14 +598,15 @@ function App(){
             {mode==='demo'?<label className="demo-question">Demo question<select aria-label="Demo question" disabled={busy} value={question} onChange={e=>setQuestion(e.target.value)}>
               <option value="" disabled>Demo complete</option>
               {demoSteps.map((step,index)=><option key={step.text} value={step.text}
-                disabled={index>0 && !turns.some(turn=>turn.question===questions[index-1] && !turn.clarification)}>
+                disabled={(hostedDemo && step.text!==nextDemoQuestion(turns)) ||
+                  (index>0 && !turns.some(turn=>turn.question===questions[index-1] && !turn.clarification))}>
                 {index+1}. {step.label}
               </option>)}
             </select></label>:<input ref={composer} disabled={busy}
               placeholder={turns.at(-1)?.clarification?'Reply to ResearchFlow…':turns.length?'Ask a follow-up…':'Ask a research question…'}
               value={question} maxLength={4000}
               onChange={e=>setQuestion(e.target.value)} aria-label="Research question"/>}
-            {mode==='demo' && <details className="demo-scenario">
+            {mode==='demo' && !hostedDemo && <details className="demo-scenario">
               <summary>Simulate a tool failure{fail?' (on)':''}</summary>
               <select className="scenario" disabled={busy} value={fail} onChange={e=>setFail(e.target.value)} aria-label="Tool scenario">
                 <option value="">No simulated failure</option><option value="papers">OpenAlex timeout</option>
@@ -593,11 +618,11 @@ function App(){
               {busy?'Running…':mode==='live'?'Send':question===questions[1]?'Ask follow-up':'Run research'}
             </button>
           </form>}
-          {mode==='demo' ? <div className="live-prompt">
+          {!hostedDemo && (mode==='demo' ? <div className="live-prompt">
             <button type="button" disabled={busy || opening} onClick={()=>switchMode('live')}>
               Switch to Live mode <ArrowUpRight aria-hidden="true"/>
             </button>
-          </div> : <div className="model-label">{liveModel || 'DeepSeek'}</div>}
+          </div> : <div className="model-label">{liveModel || 'DeepSeek'}</div>)}
         </aside>
       </div>}
     </main>

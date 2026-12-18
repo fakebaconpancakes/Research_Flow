@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node frontend/dev.js",
     "build": "vite build frontend",
+    "build:demo": "vite build frontend --mode hosted-demo",
     "preview": "vite preview frontend"
   },
   "dependencies": {

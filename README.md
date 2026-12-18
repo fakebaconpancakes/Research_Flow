@@ -63,3 +63,9 @@ After saving `.env`, restart the dev command so the backend loads the keys. In t
 - `docs/` contains project documents and reference files.
 
 Run commands from the project root. To use the terminal demo, run `python -m backend.cli --demo` with the project virtual environment active. To run the local tests, use `python -m unittest discover -s tests`. Both the web app and CLI use the root `researchflow.sqlite` by default.
+
+## Vercel demo
+
+Import this repository into Vercel with the repository root as the project root. The checked-in Vercel configuration builds the recorded browser demo into `frontend/dist`. It requires no backend or API keys. The demo session resets when the page reloads.
+
+To rebuild the recording after changing the Python demo, run `python -m scripts.record_demo` from the repository root with the project virtual environment active, then run `npm run build:demo`.
