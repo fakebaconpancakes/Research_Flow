@@ -1,6 +1,7 @@
 ﻿# ResearchFlow
 
 ResearchFlow runs a LangGraph research workflow and shows how its findings connect to source passages. Demo mode replays a recorded walkthrough without API keys. Live mode searches for new evidence.
+
 Demo Link: https://researchflow-bice.vercel.app/ (Note: This is a demo website with a fixed output and input)
 
 ## Set up and run
