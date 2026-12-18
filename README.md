@@ -2,6 +2,8 @@
 
 ResearchFlow runs a LangGraph research workflow and shows how its findings connect to source passages. Demo mode replays a recorded walkthrough without API keys. Live mode searches for new evidence.
 
+Demo Link: https://researchflow-bice.vercel.app/ (Note: This is a demo website with a fixed output and input)
+
 ## Set up and run
 
 Use Python 3.13 and Node.js 20.19 or newer in the 20.x series, or Node.js 22.12 or newer. Open a terminal in the project directory containing `requirements.txt` and `package.json`.
